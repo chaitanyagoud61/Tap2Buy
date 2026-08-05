@@ -2,7 +2,11 @@ package `in`.chaitanya.tap2buy.data
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
+import `in`.chaitanya.tap2buy.presentation.CarsPagination
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -16,6 +20,11 @@ class UserListViewModel @Inject constructor(val apiService: ApiService): ViewMod
     val _userList = MutableStateFlow<UserResponsehandling<UserData>>(UserResponsehandling.Loading)
     val userList: StateFlow<UserResponsehandling<UserData>> = _userList
 
+    val pager = Pager(
+        // initialLoadSize defaults to pageSize * 3, so the first request would ask for 15
+        config = PagingConfig(pageSize = 5, initialLoadSize = 5, prefetchDistance = 0),
+        pagingSourceFactory = { CarsPagination(apiService) }
+    ).flow.cachedIn(viewModelScope)
 
 
     fun getData(){
@@ -35,4 +44,5 @@ class UserListViewModel @Inject constructor(val apiService: ApiService): ViewMod
 
         }
     }
+
 }

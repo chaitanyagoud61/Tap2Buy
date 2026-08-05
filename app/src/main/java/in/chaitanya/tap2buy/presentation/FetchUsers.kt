@@ -27,38 +27,34 @@ fun FetchUsers(viewModel: UserListViewModel) {
         viewModel.getData()
     }
 
-    when (val state = uiState) {
+    Scaffold { innpadding ->
+        Column(
+            modifier = Modifier
+                .padding(innpadding)
+                .fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            when (val state = uiState) {
 
-        is UserResponsehandling.Error -> {
-            Text(text = "Error: ${state.exception}")
-        }
-        is UserResponsehandling.Loading -> {
-
-            Scaffold() {innpadding->
-                Column(modifier = Modifier.padding(innpadding)
-                    .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center) {
-
+                is UserResponsehandling.Error -> {
+                    Text(text = "Error: ${state.exception}")
+                }
+                is UserResponsehandling.Loading -> {
                     CircularProgressIndicator()
                 }
-            }
-        }
-        is UserResponsehandling.Response -> {
-            Scaffold() {innpadding->
-                Column(modifier = Modifier.padding(innpadding)
-                    .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center) {
-
+                is UserResponsehandling.Response -> {
+                    // Read the users out during composition. LazyColumn's content lambda
+                    // runs at measure time, so a smart cast on `state` inside it would be
+                    // evaluated against whatever the state is then (ClassCastException).
+                    val users = state.data.users
                     LazyColumn {
-                        items(state.data.users) { user ->
+                        items(users, key = { it.id }) { user ->
                             Text(text = "${user.firstName} ${user.lastName} — ${user.height}")
                         }
                     }
                 }
             }
-
         }
     }
 }

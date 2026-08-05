@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import `in`.chaitanya.tap2buy.data.UserListViewModel
 import `in`.chaitanya.tap2buy.presentation.FetchUsers
+import `in`.chaitanya.tap2buy.presentation.HomeScreen
 import `in`.chaitanya.tap2buy.ui.theme.Tap2BuyTheme
 
 @AndroidEntryPoint
@@ -30,7 +31,8 @@ class MainActivity : ComponentActivity() {
                 val userListViewModel:UserListViewModel = hiltViewModel()
                 NavHost(navController,startDestination ="fetchUsers"){
                     composable("fetchUsers"){
-                        FetchUsers(userListViewModel)
+                        HomeScreen(userListViewModel)
+                    //FetchUsers(userListViewModel)
                     }
                 }
             }
