@@ -1,4 +1,4 @@
-package `in`.chaitanya.tap2buy.di
+package `in`.chaitanya.tap2buy.data
 
 import dagger.Module
 import dagger.Provides
@@ -16,7 +16,7 @@ import javax.inject.Singleton
 object NetworkModule {
 
     // TODO: replace with the real Tap2Buy API host.
-    private const val BASE_URL = "https://api.example.com/"
+    private const val BASE_URL = "https://dummyjson.com/"
 
     @Provides
     @Singleton
@@ -39,4 +39,9 @@ object NetworkModule {
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
+
+    @Provides
+    @Singleton
+    fun provideApiService(retrofit: Retrofit): ApiService =
+        retrofit.create(ApiService::class.java)
 }

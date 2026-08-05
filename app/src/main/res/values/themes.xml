@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Tap2Buy" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Tap2Buy" parent="android:Theme.Material.Light.NoActionBar">
+        
+    </style>
+
+    <style name="Tap2Buy.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/racing</item>
+        <item name="postSplashScreenTheme">@style/Theme.Tap2Buy</item>
+        <!-- values-v31 redefines Theme.SplashScreen off a DeviceDefault base, dropping the
+             Theme.SplashScreen.Common no-title flags. Restore them or API 31+ shows an
+             action bar titled with android:label. -->
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
 </resources>
