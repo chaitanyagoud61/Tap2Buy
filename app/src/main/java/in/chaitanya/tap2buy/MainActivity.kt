@@ -14,6 +14,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import `in`.chaitanya.tap2buy.presentation.CurvedPathInColumn
 import `in`.chaitanya.tap2buy.presentation.CustomExpand
 import `in`.chaitanya.tap2buy.presentation.CustomView
+import `in`.chaitanya.tap2buy.presentation.CustomsubmitButton
 import `in`.chaitanya.tap2buy.presentation.ExpandableCardDemo
 import `in`.chaitanya.tap2buy.ui.theme.Tap2BuyTheme
 
@@ -31,7 +32,8 @@ class MainActivity : ComponentActivity() {
                     composable("login"){
                         //Login()
                         //CurvedPathInColumn()
-                        CustomExpand()
+                        //CustomExpand()
+                        CustomsubmitButton()
                     }
                 }
             }
