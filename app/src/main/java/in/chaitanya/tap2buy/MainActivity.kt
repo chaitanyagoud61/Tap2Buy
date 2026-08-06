@@ -12,6 +12,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import `in`.chaitanya.tap2buy.presentation.CurvedPathInColumn
+import `in`.chaitanya.tap2buy.presentation.CustomExpand
+import `in`.chaitanya.tap2buy.presentation.CustomView
+import `in`.chaitanya.tap2buy.presentation.ExpandableCardDemo
 import `in`.chaitanya.tap2buy.ui.theme.Tap2BuyTheme
 
 @AndroidEntryPoint
@@ -27,7 +30,8 @@ class MainActivity : ComponentActivity() {
                 NavHost(navController,startDestination ="login"){
                     composable("login"){
                         //Login()
-                        CurvedPathInColumn()
+                        //CurvedPathInColumn()
+                        CustomExpand()
                     }
                 }
             }
