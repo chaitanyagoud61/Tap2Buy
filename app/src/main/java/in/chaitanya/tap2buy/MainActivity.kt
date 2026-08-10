@@ -11,11 +11,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
-import `in`.chaitanya.tap2buy.presentation.CurvedPathInColumn
-import `in`.chaitanya.tap2buy.presentation.CustomExpand
-import `in`.chaitanya.tap2buy.presentation.CustomView
-import `in`.chaitanya.tap2buy.presentation.CustomsubmitButton
-import `in`.chaitanya.tap2buy.presentation.ExpandableCardDemo
 import `in`.chaitanya.tap2buy.presentation.Login
 import `in`.chaitanya.tap2buy.ui.theme.Tap2BuyTheme
 
@@ -28,13 +23,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             Tap2BuyTheme {
                 val navController = rememberNavController()
-
                 NavHost(navController,startDestination ="login"){
                     composable("login"){
                         Login()
-                        //CurvedPathInColumn()
-                        //CustomExpand()
-                        //CustomsubmitButton()
                     }
                 }
             }
@@ -47,9 +38,9 @@ class MainActivity : ComponentActivity() {
 fun GreetingPreview() {
     Tap2BuyTheme {
         val navController = rememberNavController()
-        NavHost(navController,startDestination ="fetchUsers"){
+        NavHost(navController,startDestination ="login"){
             composable("fetchUsers"){
-
+                Login()
             }
         }
     }
