@@ -16,3 +16,5 @@ val WHITE = Color(0xFFFAF8FA)
 val DARK_BLUE_GRAY = Color(0xFF1E293C)
 
 val ERROR_RED = Color(0xFFE57373)
+
+val GREEN = Color(0xFF3F8348)

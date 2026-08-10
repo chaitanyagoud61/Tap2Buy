@@ -16,6 +16,7 @@ import `in`.chaitanya.tap2buy.presentation.CustomExpand
 import `in`.chaitanya.tap2buy.presentation.CustomView
 import `in`.chaitanya.tap2buy.presentation.CustomsubmitButton
 import `in`.chaitanya.tap2buy.presentation.ExpandableCardDemo
+import `in`.chaitanya.tap2buy.presentation.Login
 import `in`.chaitanya.tap2buy.ui.theme.Tap2BuyTheme
 
 @AndroidEntryPoint
@@ -30,10 +31,10 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(navController,startDestination ="login"){
                     composable("login"){
-                        //Login()
+                        Login()
                         //CurvedPathInColumn()
                         //CustomExpand()
-                        CustomsubmitButton()
+                        //CustomsubmitButton()
                     }
                 }
             }

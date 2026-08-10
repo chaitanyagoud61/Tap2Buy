@@ -7,6 +7,7 @@ import `in`.chaitanya.tap2buy.data.loginData.LoginRequest
 import `in`.chaitanya.tap2buy.data.loginData.LoginResponse
 import `in`.chaitanya.tap2buy.data.network.ApiRepository
 import `in`.chaitanya.tap2buy.domain.ApiResponseHandler
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,6 +30,7 @@ class LoginViewModel @Inject constructor(
         _loginState.value = ApiResponseHandler.Loading
 
         viewModelScope.launch {
+            delay(1000)
             _loginState.value = runCatching {
                 repository.login(LoginRequest(username.trim(), password))
             }.fold(
