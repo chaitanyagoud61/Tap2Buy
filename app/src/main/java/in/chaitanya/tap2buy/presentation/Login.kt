@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
@@ -104,22 +105,23 @@ fun Login() {
         delay((1000))
         changeBackgorundUsingAnimation = true
     }
-    Column(
+    // -1f = top, 0f = centre. Animating the alignment moves the logo on its own clock
+    // instead of snapping when the bottom section takes or releases layout space.
+    val logoBias by animateFloatAsState(
+        targetValue = if (isVisible.value) -0.35f else 0f,
+        animationSpec = tween(durationMillis = 1500),
+        label = "logoPosition"
+    )
+
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(animatedBrush)
             .navigationBarsPadding() // Respects bottom system gesture bar
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = 24.dp) // Gives breathing room from the bottom edge
     ) {
-        // 1. Center Section (Takes all available space and centers the Row)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(
+        // 1. Logo — rides up when the bottom views appear, drifts back to centre when they go.
+        Row(
+                modifier = Modifier.align(BiasAlignment(0f, logoBias)),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
@@ -149,10 +151,14 @@ fun Login() {
                     )
                 )
             }
-        }
 
+        // 2. Bottom views — pinned to the bottom, so showing/hiding them no longer
+        // resizes anything the logo depends on.
         AnimatedVisibility(
             visible = isVisible.value,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 24.dp),
             // { it } is the section's own height, so it slides its full height downwards.
             enter = slideInVertically(
                 initialOffsetY = { it },
